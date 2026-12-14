@@ -1,0 +1,15 @@
+{
+  "name": "Pick Me Up",
+  "short_name": "Pick Me Up",
+  "description": "Een klein lichtpuntje, speciaal voor jou.",
+  "lang": "nl-BE",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6f2",
+  "theme_color": "#fbf4f0",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
