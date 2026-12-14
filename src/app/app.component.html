@@ -58,7 +58,7 @@
   
   <section class="item-view" *ngIf="view() === 'item' && currentItem() as item">
     <div class="item-header">
-      <button class="back-link" type="button" (click)="goHome()">← Terug</button>
+      <button class="back-link" type="button" (click)="goBackFromItem()">← Terug</button>
       <button class="another-button" type="button" (click)="showRandomItem()">Nog eentje <span>↻</span></button>
     </div>
     <div class="item-card" [class.photo-card]="item.type === 'photo'">
@@ -88,7 +88,7 @@
     <div class="empty-state" *ngIf="favoriteItems.length === 0"><div class="empty-heart">♡</div><h2>Nog geen favorieten</h2><p>Bewaar een foto, quote of herinnering met het hartje. Dan verschijnt die hier.</p><button class="primary-button" type="button" (click)="goHome()">Op zoek naar een glimlach</button></div>
     <div class="favorite-list" *ngIf="favoriteItems.length > 0">
       <article class="favorite-card" *ngFor="let item of favoriteItems">
-        <button class="favorite-open" type="button" (click)="currentItem.set(item); view.set('item')">
+        <button class="favorite-open" type="button" (click)="openFavoriteItem(item)">
           <span class="favorite-type">{{ item.type === 'photo' ? 'FOTO' : item.type === 'video' ? 'VIDEO' : item.type === 'quote' ? 'QUOTE' : 'ANEKDOTE' }}</span>
           <strong>{{ item.title }}</strong>
           <span class="favorite-preview">{{ item.content }}</span>
