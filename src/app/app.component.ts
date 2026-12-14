@@ -14,6 +14,8 @@ type View = 'home' | 'item' | 'favorites';
 export class AppComponent implements OnDestroy {
   readonly view = signal<View>('home');
   readonly currentItem = signal<PickMeUp | null>(null);
+  /** Where the back button on the item page leads to. */
+  private readonly itemBackView = signal<'home' | 'favorites'>('home');
   readonly favorites = signal<string[]>(this.readFavorites());
   readonly shakeEnabled = signal(false);
   readonly motionMessage = signal('');
@@ -150,6 +152,7 @@ export class AppComponent implements OnDestroy {
 
   showRandomItem(): void {
     if (!this.items.length) return;
+    if (this.view() !== 'item') this.itemBackView.set('home');
     const id = this.currentItem()?.id
     if (id)
       this.lastIds.push(id);
@@ -177,9 +180,19 @@ export class AppComponent implements OnDestroy {
   openFavorites(): void { this.view.set('favorites'); }
   goHome(): void { this.view.set('home'); }
 
+  openFavoriteItem(item: PickMeUp): void {
+    this.currentItem.set(item);
+    this.itemBackView.set('favorites');
+    this.view.set('item');
+  }
+
+  goBackFromItem(): void { this.view.set(this.itemBackView()); }
+
   @HostListener('window:keydown', ['$event'])
   onKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') this.goHome();
+    if (event.key !== 'Escape') return;
+    if (this.view() === 'item') this.goBackFromItem();
+    else this.goHome();
   }
 
   private readFavorites(): string[] {
