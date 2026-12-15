@@ -20,10 +20,6 @@
       Want een dag niet gelachen is een dag niet geleefd.
     </p>
 
-    <p class="welcome-love">
-      Geniet ervan x
-    </p>
-
     <button
       class="primary-button welcome-button"
       type="button"
@@ -48,9 +44,9 @@
       <div class="heart-main">♥</div><div class="spark spark-one">✳</div><div class="spark spark-two">✧</div><div class="spark spark-three">·</div>
     </div>
     <p class="home-kicker">voor de dagen waarop je het even kan gebruiken</p>
-    <h1>Schud voor een<br><em>pick me up.</em></h1>
+    <h1>Tijd voor een<br><em>pick me up.</em></h1>
     <p class="home-copy">Een kleine herinnering, een glimlach of gewoon iets liefs. Om zelfs de saaiste, verdrietigste of meest frustrerende dagen een klein zilveren randje te geven.</p>
-    <button class="primary-button" type="button" (click)="showRandomItem()"><span>✦</span> Geef me een glimlach</button>
+    <button class="primary-button" type="button" (click)="showRandomItem()">Klik hier voor een glimlach</button>
     <button class="shake-setup" type="button" *ngIf="!shakeEnabled()" (click)="enableShake()">Activeer schudfunctie <span>↗</span></button>
     <p class="motion-note" aria-live="polite">{{ motionMessage() || (shakeEnabled() ? 'Schud zachtjes met je gsm voor een verrassing.' : 'Of tik op de knop — dat werkt ook.') }}</p>
     <div class="bottom-note">gemaakt met liefde <span>♥</span></div>

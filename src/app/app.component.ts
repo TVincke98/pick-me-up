@@ -156,7 +156,7 @@ export class AppComponent implements OnDestroy {
     const id = this.currentItem()?.id
     if (id)
       this.lastIds.push(id);
-    if (this.lastIds.length > 10 || this.lastIds.length >= this.items.length)
+    if (this.lastIds.length > 20 || this.lastIds.length >= this.items.length)
       this.lastIds.shift()
 
     const choices = this.items.length > 1 ? this.items.filter(item => !this.lastIds.includes(item?.id)) : this.items;

@@ -262,7 +262,7 @@ h1 em {
 .motion-note {
     font-size: 10px;
     color: #b09a93;
-    margin: 4px 0 0;
+    margin: 12px 0 0;
     min-height: 15px
 }
 
@@ -363,7 +363,6 @@ h1 em {
 }
 
 .photo-placeholder, .video-placeholder {
-    height: 300px;
     position: relative;
     margin: -12px -10px 24px;
     background: #f3e7e0;
@@ -372,6 +371,13 @@ h1 em {
     overflow: hidden
 }
 
+.photo-placeholder {
+    height: 300px;
+}
+
+.video-placeholder {
+    height: 500px;
+}
 .photo-placeholder img, .video-placeholder video {
     width: 100%;
     height: 100%;
@@ -408,6 +414,7 @@ h1 em {
 }
 
 .favorite-button {
+    height: 50px;
     border: 1px solid #e7d2ca;
     background: transparent;
     border-radius: 30px;
