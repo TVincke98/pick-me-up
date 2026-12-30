@@ -22,7 +22,7 @@ export class SudokuComponent {
     }
 
     initSudoku(): void {
-      this._sudoku = getSudoku('easy');
+      this._sudoku = getSudoku('hard');
       const puzzle = this._sudoku.puzzle;
       const solution = this._sudoku.solution;
       for (let i = 0; i < 9; i++) {
