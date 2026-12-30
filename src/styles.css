@@ -226,9 +226,15 @@ h1 em {
     margin: 17px 0 24px
 }
 
-.primary-button {
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.primary-button, .secondary-button {
     border: 0;
-    background: #b97879;
     color: white;
     border-radius: 30px;
     padding: 15px 25px;
@@ -237,12 +243,19 @@ h1 em {
     letter-spacing: .2px;
     transition: transform .2s, background .2s
 }
+.primary-button {
+    background: #b97879;
+}
 
-.primary-button:active {
+.secondary-button {
+    background: var(--ink);
+}
+
+.primary-button:active, .secondary-button:active {
     transform: scale(.97)
 }
 
-.primary-button span {
+.primary-button span, .secondary-button span {
     margin-right: 8px
 }
 
@@ -281,7 +294,8 @@ h1 em {
 }
 
 .item-view,
-.favorites-view {
+.favorites-view,
+.sudoku-view {
     padding: 24px 0 40px;
     min-height: calc(100dvh - 73px)
 }

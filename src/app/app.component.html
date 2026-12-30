@@ -1,134 +1,157 @@
 @if (authService.loading()) {
-  <main class="welcome-screen unauthorized">
-    <h1>Even geduld...</h1>
-    <p>Je persoonlijke toegang wordt gecontroleerd.</p>
-  </main>
+<main class="welcome-screen unauthorized">
+  <h1>Even geduld...</h1>
+  <p>Je persoonlijke toegang wordt gecontroleerd.</p>
+</main>
 } @else if (!authService.authorized()) {
-  <main class="welcome-screen unauthorized">
-    <div class="invite-container">
-      <h2>Voer je uitnodigingscode in</h2>
+<main class="welcome-screen unauthorized">
+  <div class="invite-container">
+    <h2>Voer je uitnodigingscode in</h2>
 
-      <input
-        type="text"
-        placeholder="Uitnodigingscode"
-        [value]="inviteCode"
-        (input)="inviteCode = $any($event.target).value"
-        (keydown.enter)="submitInvite()"
-        [disabled]="authService.loading()"
-        autocomplete="off"
-        autocapitalize="off"
-        spellcheck="false"
-      />
+    <input type="text" placeholder="Uitnodigingscode" [value]="inviteCode"
+      (input)="inviteCode = $any($event.target).value" (keydown.enter)="submitInvite()"
+      [disabled]="authService.loading()" autocomplete="off" autocapitalize="off" spellcheck="false" />
 
-      <button
-        type="button"
-        (click)="submitInvite()"
-        [disabled]="authService.loading() || !inviteCode.trim()"
-      >
-        Toegang krijgen
-      </button>
+    <button type="button" (click)="submitInvite()" [disabled]="authService.loading() || !inviteCode.trim()">
+      Toegang krijgen
+    </button>
 
-      @if (authService.error()) {
-        <p class="invite-error">
-          {{ authService.error() }}
-        </p>
-      }
-    </div>
-  </main>
+    @if (authService.error()) {
+    <p class="invite-error">
+      {{ authService.error() }}
+    </p>
+    }
+  </div>
+</main>
 } @else {
-    <section class="welcome-screen" *ngIf="showWelcome()">
-      <div class="welcome-content">
-    
-        <div class="welcome-art">
-          <div class="welcome-sun"></div>
-          <div class="welcome-heart">♥</div>
-          <span class="welcome-spark spark-left">✧</span>
-          <span class="welcome-spark spark-right">✳</span>
-        </div>
-    
-        <h1>
-          Liefste Sardientje,<br />
-          <em>deze is voor jou.</em>
-        </h1>
-    
-        <p class="welcome-message">
-          Op de dagen waarop je een glimlach kan gebruiken,
-          wanneer je me even mist, of gewoon wanneer je op het toilet een bezigheid zoekt, kan je vanaf nu in deze app terecht, speciaal voor jou gemaakt.
-          Een app die bedoeld is om je stralende lach terug te toveren als hij even zoek is na een lange werkdag, vermoeiend gesprek met een familielid (ik noem geen namen), of wanneer Odette je gordijnen weer bevuild heeft.
-          Want een dag niet gelachen is een dag niet geleefd.
-        </p>
-    
-        <button
-          class="primary-button welcome-button"
-          type="button"
-          (click)="continueFromWelcome()">
-          Ontdek je kerstcadeau<span>♥</span>
+<section class="welcome-screen" *ngIf="showWelcome()">
+  <div class="welcome-content">
+
+    <div class="welcome-art">
+      <div class="welcome-sun"></div>
+      <div class="welcome-heart">♥</div>
+      <span class="welcome-spark spark-left">✧</span>
+      <span class="welcome-spark spark-right">✳</span>
+    </div>
+
+    <h1>
+      Liefste Sardientje,<br />
+      <em>deze is voor jou.</em>
+    </h1>
+
+    <p class="welcome-message">
+      Op de dagen waarop je een glimlach kan gebruiken,
+      wanneer je me even mist, of gewoon wanneer je op het toilet een bezigheid zoekt, kan je vanaf nu in deze app
+      terecht, speciaal voor jou gemaakt.
+      Een app die bedoeld is om je stralende lach terug te toveren als hij even zoek is na een lange werkdag, vermoeiend
+      gesprek met een familielid (ik noem geen namen), of wanneer Odette je gordijnen weer bevuild heeft.
+      Want een dag niet gelachen is een dag niet geleefd.
+    </p>
+
+    <button class="primary-button welcome-button" type="button" (click)="continueFromWelcome()">
+      Ontdek je kerstcadeau<span>♥</span>
+    </button>
+  </div>
+</section>
+
+<main class="app-shell" *ngIf="!showWelcome()">
+  <header class="topbar">
+    <button class="wordmark" type="button" (click)="goHome()" aria-label="Naar startscherm">pick me
+      up<span>♥</span></button>
+    <button class="favorites-link" type="button" (click)="openFavorites()" aria-label="Bekijk favorieten">
+      <span class="tiny-heart">♡</span><span>Favorieten</span><span class="count">{{ favorites().length }}</span>
+    </button>
+  </header>
+
+  <section class="home-view" *ngIf="view() === 'home'">
+    <div class="eyebrow"><span></span> een beetje liefde, altijd dichtbij <span></span></div>
+    <div class="home-art" aria-hidden="true">
+      <div class="sun-disc"></div>
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="heart-main">♥</div>
+      <div class="spark spark-one">✳</div>
+      <div class="spark spark-two">✧</div>
+      <div class="spark spark-three">·</div>
+    </div>
+    <p class="home-kicker">voor de dagen waarop je het even kan gebruiken</p>
+    <h1>Tijd voor een<br><em>pick me up.</em></h1>
+    <p class="home-copy">Een kleine herinnering, een glimlach of gewoon iets liefs. Om zelfs de saaiste, verdrietigste
+      of meest frustrerende dagen een klein zilveren randje te geven. En omdat ik tijd te veel heb, kan je er ook
+      sudoku's mee spelen 😉</p>
+    <div class="button-group">
+      <button class="primary-button" type="button" (click)="showRandomItem()">Klik hier voor een glimlach</button>
+      <button class="secondary-button" type="button" (click)="openSudoku()">Klik hier om een sudoku te
+        spelen</button>
+    </div>
+    <button class="shake-setup" type="button" *ngIf="!shakeEnabled()" (click)="enableShake()">Activeer schudfunctie
+      <span>↗</span></button>
+    <p class="motion-note" aria-live="polite">{{ motionMessage() || (shakeEnabled() ? 'Schud zachtjes met je gsm voor
+      een verrassing.' : 'Of tik op de knop — dat werkt ook.') }}</p>
+    <div class="bottom-note">gemaakt met liefde <span>♥</span></div>
+  </section>
+
+  <section class="item-view" *ngIf="view() === 'item' && currentItem() as item">
+    <div class="item-header">
+      <button class="back-link" type="button" (click)="goBackFromItem()">← Terug</button>
+      <button class="another-button" type="button" (click)="showRandomItem()">Nog eentje <span>↻</span></button>
+    </div>
+    <div class="item-card" [class.photo-card]="item.type === 'photo'">
+      <div class="item-label"><span>{{ item.type === 'photo' ? '✿' : item.type === 'quote' ? '“' : item.type === 'video'
+          ? '▶' : '♡' }}</span>{{ item.type === 'photo' ? 'een herinnering' : item.type === 'quote' ? 'een paar lieve
+        woorden' : item.type === 'video' ? 'een filmpje voor jou' : 'weet je nog?' }}</div>
+      @if ((item.type === 'photo' || item.type === 'video') && item.image) {
+      <app-private-media [path]="item.image" [type]="item.type === 'video' ? 'video' : 'photo'"
+        [alt]="item.imageAlt || item.title || 'Een herinnering'">
+      </app-private-media>
+      }
+      <h2 *ngIf="item.type !== 'quote' && item.title">{{ item.title }}</h2>
+      <blockquote *ngIf="item.type === 'quote'">“{{ item.content }}”</blockquote>
+      <p class="item-content" *ngIf="item.type !== 'quote'">{{ item.content }}</p>
+    </div>
+    <div class="item-actions">
+      <button class="favorite-button" [class.is-favorite]="isFavorite(item)" type="button"
+        (click)="toggleFavorite(item)">
+        <span>{{ isFavorite(item) ? '♥' : '♡' }}</span>{{ isFavorite(item) ? 'Bewaard bij favorieten' : 'Bewaar dit
+        moment' }}
+      </button>
+    </div>
+  </section>
+
+  <section class="favorites-view" *ngIf="view() === 'favorites'">
+    <button class="back-link" type="button" (click)="goHome()">← Terug</button>
+    <div class="section-heading">
+      <div class="eyebrow">jouw kleine schatkist</div>
+      <h1>Bewaar<em>de momentjes.</em></h1>
+      <p>Alles wat je nog eens wilt voelen, vind je hier terug.</p>
+    </div>
+    <div class="empty-state" *ngIf="favoriteItems.length === 0">
+      <div class="empty-heart">♡</div>
+      <h2>Nog geen favorieten</h2>
+      <p>Bewaar een foto, quote of herinnering met het hartje. Dan verschijnt die hier.</p><button
+        class="primary-button" type="button" (click)="goHome()">Op zoek naar een glimlach</button>
+    </div>
+    <div class="favorite-list" *ngIf="favoriteItems.length > 0">
+      <article class="favorite-card" *ngFor="let item of favoriteItems">
+        <button class="favorite-open" type="button" (click)="openFavoriteItem(item)">
+          <span class="favorite-type">{{ item.type === 'photo' ? 'FOTO' : item.type === 'video' ? 'VIDEO' : item.type
+            === 'quote' ? 'QUOTE' : 'ANEKDOTE' }}</span>
+          <strong>{{ item.title }}</strong>
+          <span class="favorite-preview">{{ item.content }}</span>
         </button>
-      </div>
-    </section>
-    
-    <main class="app-shell" *ngIf="!showWelcome()">
-      <header class="topbar">
-        <button class="wordmark" type="button" (click)="goHome()" aria-label="Naar startscherm">pick me up<span>♥</span></button>
-        <button class="favorites-link" type="button" (click)="openFavorites()" aria-label="Bekijk favorieten">
-          <span class="tiny-heart">♡</span><span>Favorieten</span><span class="count">{{ favorites().length }}</span>
-        </button>
-      </header>
-    
-      <section class="home-view" *ngIf="view() === 'home'">
-        <div class="eyebrow"><span></span> een beetje liefde, altijd dichtbij <span></span></div>
-        <div class="home-art" aria-hidden="true">
-          <div class="sun-disc"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="heart-main">♥</div><div class="spark spark-one">✳</div><div class="spark spark-two">✧</div><div class="spark spark-three">·</div>
-        </div>
-        <p class="home-kicker">voor de dagen waarop je het even kan gebruiken</p>
-        <h1>Tijd voor een<br><em>pick me up.</em></h1>
-        <p class="home-copy">Een kleine herinnering, een glimlach of gewoon iets liefs. Om zelfs de saaiste, verdrietigste of meest frustrerende dagen een klein zilveren randje te geven.</p>
-        <button class="primary-button" type="button" (click)="showRandomItem()">Klik hier voor een glimlach</button>
-        <button class="shake-setup" type="button" *ngIf="!shakeEnabled()" (click)="enableShake()">Activeer schudfunctie <span>↗</span></button>
-        <p class="motion-note" aria-live="polite">{{ motionMessage() || (shakeEnabled() ? 'Schud zachtjes met je gsm voor een verrassing.' : 'Of tik op de knop — dat werkt ook.') }}</p>
-        <div class="bottom-note">gemaakt met liefde <span>♥</span></div>
-      </section>
-      
-      <section class="item-view" *ngIf="view() === 'item' && currentItem() as item">
-        <div class="item-header">
-          <button class="back-link" type="button" (click)="goBackFromItem()">← Terug</button>
-          <button class="another-button" type="button" (click)="showRandomItem()">Nog eentje <span>↻</span></button>
-        </div>
-        <div class="item-card" [class.photo-card]="item.type === 'photo'">
-          <div class="item-label"><span>{{ item.type === 'photo' ? '✿' : item.type === 'quote' ? '“' : item.type === 'video' ? '▶' : '♡' }}</span>{{ item.type === 'photo' ? 'een herinnering' : item.type === 'quote' ? 'een paar lieve woorden' : item.type === 'video' ? 'een filmpje voor jou' : 'weet je nog?' }}</div>
-            @if ((item.type === 'photo' || item.type === 'video') && item.image) {
-              <app-private-media
-                [path]="item.image"
-                [type]="item.type === 'video' ? 'video' : 'photo'"
-                [alt]="item.imageAlt || item.title || 'Een herinnering'">
-              </app-private-media>
-            }
-          <h2 *ngIf="item.type !== 'quote' && item.title">{{ item.title }}</h2>
-          <blockquote *ngIf="item.type === 'quote'">“{{ item.content }}”</blockquote>
-          <p class="item-content" *ngIf="item.type !== 'quote'">{{ item.content }}</p>
-        </div>
-        <div class="item-actions">
-          <button class="favorite-button" [class.is-favorite]="isFavorite(item)" type="button" (click)="toggleFavorite(item)">
-            <span>{{ isFavorite(item) ? '♥' : '♡' }}</span>{{ isFavorite(item) ? 'Bewaard bij favorieten' : 'Bewaar dit moment' }}
-          </button>
-        </div>
-      </section>
-    
-      <section class="favorites-view" *ngIf="view() === 'favorites'">
-        <button class="back-link" type="button" (click)="goHome()">← Terug</button>
-        <div class="section-heading"><div class="eyebrow">jouw kleine schatkist</div><h1>Bewaar<em>de momentjes.</em></h1><p>Alles wat je nog eens wilt voelen, vind je hier terug.</p></div>
-        <div class="empty-state" *ngIf="favoriteItems.length === 0"><div class="empty-heart">♡</div><h2>Nog geen favorieten</h2><p>Bewaar een foto, quote of herinnering met het hartje. Dan verschijnt die hier.</p><button class="primary-button" type="button" (click)="goHome()">Op zoek naar een glimlach</button></div>
-        <div class="favorite-list" *ngIf="favoriteItems.length > 0">
-          <article class="favorite-card" *ngFor="let item of favoriteItems">
-            <button class="favorite-open" type="button" (click)="openFavoriteItem(item)">
-              <span class="favorite-type">{{ item.type === 'photo' ? 'FOTO' : item.type === 'video' ? 'VIDEO' : item.type === 'quote' ? 'QUOTE' : 'ANEKDOTE' }}</span>
-              <strong>{{ item.title }}</strong>
-              <span class="favorite-preview">{{ item.content }}</span>
-            </button>
-            <button class="remove-favorite" type="button" (click)="toggleFavorite(item)">♥</button>
-          </article>
-        </div>
-      </section>
-    </main>
+        <button class="remove-favorite" type="button" (click)="toggleFavorite(item)">♥</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="sudoku-view" *ngIf="view() === 'sudoku'">
+    <button class="back-link" type="button" (click)="goHome()">← Terug</button>
+    <div class="section-heading">
+      <div class="eyebrow">sudoku</div>
+      <h1>Los<em>een sudoku op.</em></h1>
+      <p>Daag jezelf uit met een leuke sudoku.</p>
+    </div>
+    <app-sudoku></app-sudoku>
+  </section>
+</main>
 }

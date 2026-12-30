@@ -4,13 +4,14 @@ import { PICK_ME_UPS } from './pick-me-up.data';
 import { AuthService } from './auth.service';
 import { PickMeUp } from './pick-me-up.model';
 import { PrivateMediaComponent } from './private-media.component';
+import { SudokuComponent } from './sudoku/sudoku.component';
 
-type View = 'home' | 'item' | 'favorites';
+type View = 'home' | 'item' | 'favorites' | 'sudoku';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, PrivateMediaComponent],
+  imports: [CommonModule, PrivateMediaComponent, SudokuComponent],
   templateUrl: './app.component.html'
 })
 export class AppComponent implements OnInit, OnDestroy {
@@ -188,6 +189,8 @@ export class AppComponent implements OnInit, OnDestroy {
     this.itemBackView.set('favorites');
     this.view.set('item');
   }
+
+  openSudoku(): void { this.view.set('sudoku'); }
 
   goBackFromItem(): void { this.view.set(this.itemBackView()); }
 

@@ -1,0 +1,20 @@
+@if (!solved) {
+<div class="sudoku-grid">
+    @for(row of puzzle; track $index; let i = $index) {
+    @for(cell of row; track $index; let j = $index) {
+    <div class="cell" [class.top-row]="i === 0" [class.left-col]="j === 0"
+        [class.right-col]="j === 8 || j === 2 || j === 5" [class.bottom-row]="i === 8 || i === 2 || i === 5"
+        [class.incorrect]="cell.isCorrect === false">
+        @if(cell.value !== '-') {
+        {{cell.value}}
+        } @else {
+        <input class="cell-input" type="number" (input)="onValueChange(i, j, $event.target.value)">
+        }
+    </div>
+    }
+    }
+</div>
+} @else {
+<app-private-media [path]="'/assets/photos/queen.jpg'" [type]="'photo'"></app-private-media>
+}
+<button class="primary-button" (click)="initSudoku()">Maak een nieuwe sudoku</button>
