@@ -28,6 +28,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private hasReceivedMotion = false;
   private lastAcceleration: { x: number; y: number; z: number } | null = null;
   readonly showWelcome = signal(!this.hasSeenWelcome());
+  public inviteCode = '';
 
   get favoriteItems(): PickMeUp[] {
     return this.items.filter(item => this.favorites().includes(item.id));
@@ -50,7 +51,7 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.showWelcome.set(false);
   }
-  
+
   async enableShake(): Promise<void> {
     if (!window.isSecureContext) {
       this.motionMessage.set(
@@ -203,6 +204,15 @@ export class AppComponent implements OnInit, OnDestroy {
       const parsed: unknown = saved ? JSON.parse(saved) : [];
       return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
     } catch { return []; }
+  }
+
+  async submitInvite(): Promise<void> {
+    const activated =
+      await this.authService.activateInvite(this.inviteCode);
+
+    if (activated) {
+      this.inviteCode = '';
+    }
   }
 
   ngOnInit(): void {

@@ -5,11 +5,35 @@
   </main>
 } @else if (!authService.authorized()) {
   <main class="welcome-screen unauthorized">
-    <h1>Deze app is privé</h1>
+    <div class="invite-container">
+      <h2>Voer je uitnodigingscode in</h2>
 
-    @if (authService.error()) {
-      <p>{{ authService.error() }}</p>
-    }
+      <input
+        type="text"
+        placeholder="Uitnodigingscode"
+        [value]="inviteCode"
+        (input)="inviteCode = $any($event.target).value"
+        (keydown.enter)="submitInvite()"
+        [disabled]="authService.loading()"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+      />
+
+      <button
+        type="button"
+        (click)="submitInvite()"
+        [disabled]="authService.loading() || !inviteCode.trim()"
+      >
+        Toegang krijgen
+      </button>
+
+      @if (authService.error()) {
+        <p class="invite-error">
+          {{ authService.error() }}
+        </p>
+      }
+    </div>
   </main>
 } @else {
     <section class="welcome-screen" *ngIf="showWelcome()">

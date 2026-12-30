@@ -680,6 +680,42 @@ h1 em {
   font-style: italic;
 }
 
+.invite-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+  margin: 24px auto;
+  padding: 20px;
+  text-align: center;
+
+  input {
+    padding: 14px;
+    border: 1px solid #d6c5cc;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #d78da5;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .invite-error {
+    color: #b91c1c;
+    font-size: 14px;
+  }
+}
+
 @media (max-height: 720px) {
   .welcome-art {
     height: 145px;
