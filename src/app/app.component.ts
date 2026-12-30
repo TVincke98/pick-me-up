@@ -1,20 +1,22 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnDestroy, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { PICK_ME_UPS } from './pick-me-up.data';
+import { AuthService } from './auth.service';
 import { PickMeUp } from './pick-me-up.model';
+import { PrivateMediaComponent } from './private-media.component';
 
 type View = 'home' | 'item' | 'favorites';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, PrivateMediaComponent],
   templateUrl: './app.component.html'
 })
-export class AppComponent implements OnDestroy {
+export class AppComponent implements OnInit, OnDestroy {
   readonly view = signal<View>('home');
   readonly currentItem = signal<PickMeUp | null>(null);
-  /** Where the back button on the item page leads to. */
+  public readonly authService = inject(AuthService);
   private readonly itemBackView = signal<'home' | 'favorites'>('home');
   readonly favorites = signal<string[]>(this.readFavorites());
   readonly shakeEnabled = signal(false);
@@ -201,6 +203,10 @@ export class AppComponent implements OnDestroy {
       const parsed: unknown = saved ? JSON.parse(saved) : [];
       return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
     } catch { return []; }
+  }
+
+  ngOnInit(): void {
+    this.authService.initialize();
   }
 
   ngOnDestroy(): void {

@@ -122,7 +122,7 @@ export const PICK_ME_UPS: PickMeUp[] = [
   {
     id: 'photo-17', type: 'photo', title: 'De laatste avond in Milaan',
     content: 'Op dat moment waren we nog aan het twijfelen of we flink op tijd zouden gaan slapen, of een nachtje doordoen en ladderzat in de luchthaven toestekken. Achteraf gezien geen spijt van de keuze ;)',
-    image: '/assets/photos/pré.jpg'
+    image: '/assets/photos/pre.jpg'
   },
   {
     id: 'photo-18', type: 'photo', title: 'Twinning',

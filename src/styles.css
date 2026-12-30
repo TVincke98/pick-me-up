@@ -572,6 +572,10 @@ h1 em {
   text-align: center;
   background:
     radial-gradient(ellipse at 50% 35%, #fffaf7 0%, var(--paper) 70%);
+
+  &.unauthorized {
+    flex-direction: column;
+  }
 }
 
 .welcome-content {
